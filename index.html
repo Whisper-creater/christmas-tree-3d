@@ -1,0 +1,147 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover" />
+  <meta name="theme-color" content="#020307" />
+  <title>Merry Christmas · 星穹流金 3D 交互艺术圣诞树</title>
+</head>
+<body>
+  <!-- WebGL Canvas Container -->
+  <div id="canvas-container" aria-label="3D 交互式粒子圣诞树画布"></div>
+
+  <!-- Opening Veil & Experience Entry -->
+  <div id="intro-veil" class="intro-veil">
+    <div class="intro-veil__inner">
+      <p class="intro-veil__eyebrow">INTERACTIVE 3D DIGITAL ART INSTALLATION</p>
+      <h1 class="intro-veil__title">Noël Céleste</h1>
+      <p class="intro-veil__subtitle">星穹流金 · 幻境圣诞</p>
+      <div class="intro-veil__divider"></div>
+      <p class="intro-veil__desc">
+        六万颗流光粒子凝结冬日星河 · 实时手势与音画共振
+      </p>
+      <div class="intro-veil__actions">
+        <button id="btn-enter-gesture" class="lux-btn lux-btn--primary" type="button">
+          <span class="lux-btn__icon">✦</span>
+          <span>开启沉浸体验（启用手势识别）</span>
+        </button>
+        <button id="btn-enter-pointer" class="lux-btn lux-btn--ghost" type="button">
+          <span>以鼠标 / 触控模式进入</span>
+        </button>
+      </div>
+      <p class="intro-veil__privacy">摄像头画面仅在本地浏览器实时运算，绝不上传任何服务器</p>
+    </div>
+  </div>
+
+  <!-- Centerpieces: Elegantly Revealed "Merry Christmas" Typography -->
+  <div id="hero-greeting" class="hero-greeting" aria-hidden="true">
+    <div class="hero-greeting__script">Merry Christmas</div>
+    <div class="hero-greeting__roman">MAY STARLIGHT &amp; WARMTH EMBRACE YOUR WINTER</div>
+  </div>
+
+  <!-- Top Luxury Navigation & Controls -->
+  <header id="hud-top" class="hud-top hud-hidden">
+    <div class="brand-mark">
+      <span class="brand-mark__star">✦</span>
+      <div class="brand-mark__text">
+        <span class="brand-mark__name">NOËL CÉLESTE</span>
+        <span id="status-badge" class="brand-mark__status">正在凝聚星光…</span>
+      </div>
+    </div>
+
+    <nav class="hud-toolbar" aria-label="场景与媒体控制">
+      <button id="btn-toggle-morph" class="hud-pill" type="button" title="切换圣诞树 / 浩瀚星云形态（快捷键 Space）">
+        <span class="hud-pill__dot"></span>
+        <span id="label-morph-mode">散作星云</span>
+      </button>
+
+      <label class="hud-pill hud-pill--upload" title="上传个人照片挂上圣诞树（支持多选）">
+        <span>✦ 上传回忆照片</span>
+        <input id="input-photos" type="file" accept="image/*" multiple hidden />
+      </label>
+
+      <label class="hud-pill hud-pill--upload" title="上传自定义背景音乐">
+        <span>♪ 上传背景音乐</span>
+        <input id="input-music" type="file" accept="audio/*" hidden />
+      </label>
+
+      <button id="btn-toggle-audio" class="hud-pill hud-pill--icon" type="button" title="开启 / 静音背景音乐">
+        <span id="label-audio">♪ 音乐：开</span>
+      </button>
+
+      <button id="btn-toggle-camera" class="hud-pill" type="button" title="开启或关闭摄像头手势识别">
+        <span id="label-camera">手势：待开启</span>
+      </button>
+
+      <button id="btn-snapshot" class="hud-pill hud-pill--subtle" type="button" title="保存当前 3D 圣诞树高清纪念图">
+        <span>✧ 定格留念</span>
+      </button>
+
+      <button id="btn-replay-intro" class="hud-pill hud-pill--subtle" type="button" title="重播电影级开场动画">
+        <span>↻ 重播开场</span>
+      </button>
+    </nav>
+  </header>
+
+  <!-- Active Photo Caption Overlay (when a photo is magnified via pinch or click) -->
+  <div id="photo-spotlight-bar" class="photo-spotlight-bar" aria-live="polite">
+    <div class="photo-spotlight-bar__inner">
+      <span id="photo-spotlight-title" class="photo-spotlight-bar__title">冬日记忆</span>
+      <span class="photo-spotlight-bar__sep">·</span>
+      <span id="photo-spotlight-hint" class="photo-spotlight-bar__hint">松开捏合或点击空白处返回星树</span>
+      <button id="btn-close-photo" class="photo-spotlight-bar__close" type="button">返回</button>
+    </div>
+  </div>
+
+  <!-- Bottom Interactive Legend & Local Hand Tracking Preview -->
+  <footer id="hud-bottom" class="hud-bottom hud-hidden">
+    <div class="gesture-guide">
+      <div class="gesture-chip" data-gesture="fist">
+        <span class="gesture-chip__glyph">✊</span>
+        <div class="gesture-chip__info">
+          <strong>握拳</strong>
+          <span>凝聚圣诞树</span>
+        </div>
+      </div>
+      <div class="gesture-chip" data-gesture="palm">
+        <span class="gesture-chip__glyph">🖐</span>
+        <div class="gesture-chip__info">
+          <strong>张开手掌</strong>
+          <span>化为浩瀚星云</span>
+        </div>
+      </div>
+      <div class="gesture-chip" data-gesture="move">
+        <span class="gesture-chip__glyph">✥</span>
+        <div class="gesture-chip__info">
+          <strong>移动手掌</strong>
+          <span>控制旋转视角</span>
+        </div>
+      </div>
+      <div class="gesture-chip" data-gesture="pinch">
+        <span class="gesture-chip__glyph">🤏</span>
+        <div class="gesture-chip__info">
+          <strong>拇指食指捏合</strong>
+          <span>放大悬浮照片</span>
+        </div>
+      </div>
+    </div>
+
+    <!-- Mirrored Local Camera & Skeleton HUD -->
+    <div id="camera-dock" class="camera-dock is-collapsed">
+      <div class="camera-dock__header">
+        <span id="gesture-readout" class="camera-dock__readout">手势未开启</span>
+        <button id="btn-minimize-cam" class="camera-dock__mini" type="button" title="折叠/展开预览窗">—</button>
+      </div>
+      <div class="camera-dock__viewport">
+        <video id="webcam-video" playsinline muted autoplay></video>
+        <canvas id="webcam-overlay" width="320" height="240"></canvas>
+      </div>
+    </div>
+  </footer>
+
+  <!-- Toast Notification -->
+  <div id="toast-message" class="toast-message" role="status" aria-live="polite"></div>
+
+  <script type="module" src="/src/main.js"></script>
+</body>
+</html>
