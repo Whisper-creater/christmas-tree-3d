@@ -471,7 +471,7 @@ class CelestialChristmasApp {
       const ndcY = payload ? payload.ndcY : 0;
       const targetIdx = this.photoGallery.findNearestVisibleCardToNDC(ndcX, ndcY);
       if (targetIdx >= 0) {
-        this._openFocusedPhoto(targetIdx, '松开拇指与食指即可放回照片');
+        this._openFocusedPhoto(targetIdx, '松开拇指与中指即可放回照片');
         this.soundEngine.playSparkleChime(true);
       }
       this._updateCameraStatusUI('识别手势：🤏 捏合（放大悬浮照片）');
